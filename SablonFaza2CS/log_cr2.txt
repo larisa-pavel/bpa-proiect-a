@@ -1,0 +1,75 @@
+Rulare change-request CR-2: run_c8be77c84405bd58 (proiect A, data de lucru 2027-01-11)
+TOTAL 4.00 / 4.00  (100.0%), change_request 4.00 / 4.00
+
+== Logul robotului (UiPath Studio, panoul Output) ==
+[Trace] Execution started for file: Main
+[Information] SablonFaza2CS execution started
+[Information] Pornesc pe https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew
+[Information] Data de lucru 2027-01-11
+[Information] Configuratia: {"auto_approval_limit":{"RON":"50000.00","EUR":"10000.00"},"amount_tolerance":"0.01","vat_rates":[{"category":"standard","rate":"19","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"standard","rate":"21","valid_from":"2025-08-01","valid_to":null},{"category":"reduced","rate":"9","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"reduced","rate":"5","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"reduced","rate":"11","valid_from":"2025-08-01","valid_to":null},{"category":"zero","rate":"0","valid_from":"2017-01-01","valid_to":null}],"notification_matrix":{"APPROVED":[{"recipient_role":"AP_TEAM","template":"invoice_approved"}],"REJECTED":[{"recipient_role":"SUPPLIER","template":"invoice_rejected"},{"recipient_role":"AP_TEAM","template":"invoice_rejected"}],"MANUAL_REVIEW":[{"recipient_role":"AP_REVIEWER","template":"invoice_review_required"}],"DUPLICATE":[{"recipient_role":"AP_TEAM","template":"duplicate_detected"}]},"recipients":{"AP_TEAM":"ap-team@example.com","AP_REVIEWER":"ap-review@example.com"},"buyer":{"name":"Industrii Demo BPA SRL","cui":"12345674"},"features":{"preferred_suppliers":true},"preferred_auto_approval_limit":{"RON":"75000.00","EUR":"15000.00"},"low_po_remaining":{"net_amount_above":{"RON":"30000.00","EUR":"6000.00"},"min_remaining_percent":"20"}}
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-37021447
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-37021447
+[Information] Document DOC-37021447: RECORDED REJECTED ["SUPPLIER_BLOCKED"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-55915528
+[Information] Document DOC-55915528: RECORDED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/notifications
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-71176044
+[Information] Document DOC-71176044: RECORDED MANUAL_REVIEW ["ABOVE_APPROVAL_LIMIT"]
+[Warning] Reincercare 2/3 dupa status 503 (1 s): GET https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/suppliers/21563619
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/decisions
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/decisions
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/decisions
+[Information] Document DOC-92227282: FAILED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-72009904.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-72009904
+[Information] Document DOC-72009904: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-73713555.pdf"}
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/decisions
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-73713555
+[Information] Document DOC-73713555: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-87185547.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-87185547
+[Information] Document DOC-87185547: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-90854774.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-90854774
+[Information] Document DOC-90854774: RECORDED MANUAL_REVIEW ["ABOVE_APPROVAL_LIMIT","SUPPLIER_UNKNOWN"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/documents/DOC-17343071
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-17343071
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-17343071
+[Information] Document DOC-17343071: RECORDED REJECTED ["CURRENCY_MISMATCH"]
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-54680674
+[Information] Document DOC-54680674: RECORDED MANUAL_REVIEW ["LOW_PO_REMAINING"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/suppliers/99804454
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-80825926
+[Information] Document DOC-80825926: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-93242523
+[Information] Document DOC-93242523: RECORDED MANUAL_REVIEW ["LOW_PO_REMAINING"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-10156581.pdf"}
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/notifications
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-10156581
+[Information] Document DOC-10156581: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-27434460.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-27434460
+[Information] Document DOC-27434460: RECORDED MANUAL_REVIEW ["LOW_PO_REMAINING","PO_BALANCE_EXCEEDED"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-73817286.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-73817286
+[Information] Document DOC-73817286: RECORDED MANUAL_REVIEW ["ABOVE_APPROVAL_LIMIT"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-82399105.pdf"}
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/suppliers/21563619
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-82399105
+[Information] Document DOC-82399105: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-24048933.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-24048933
+[Information] Document DOC-24048933: RECORDED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/notifications
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-65663289
+[Information] Document DOC-65663289: RECORDED APPROVED []
+[Information] Notificare duplicate_detected catre AP_TEAM: DOC-66719337
+[Information] Document DOC-66719337: RECORDED DUPLICATE ["DUPLICATE_INVOICE"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-38900137
+[Information] Document DOC-38900137: RECORDED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/By7vZcUzCQkX39UvGa17Ew/notifications?document_id=DOC-74884894
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-74884894
+[Information] Document DOC-74884894: RECORDED MANUAL_REVIEW ["PO_MISSING"]
+[Information] Gata: 21 documente raportate
+[Information] SablonFaza2CS execution ended in: 00:00:20

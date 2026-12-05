@@ -1,0 +1,235 @@
+Rulare publica: run_33ecb32dabe89fa5 (proiect A, suita public, seed 1, data de lucru 2026-11-16)
+BASE_URL = https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA
+
+== Raportul runner-ului ==
+TOTAL 12.00 / 12.00  (100.0%)
+
+Category           Score     Max  Scenarios
+rules               6.00    6.00          6
+combined            3.00    3.00          3
+variations          1.00    1.00          1
+robustness          2.00    2.00          2
+
+Scenario  Category           Score     Max  Title
+A-P01     variations          1.00    1.00  Clean invoices in every document format and PDF layout are approved
+A-P02     rules               1.00    1.00  Unreadable documents go to manual review with EXTRACTION_FAILED only
+A-P03     rules               1.00    1.00  Supplier unknown, inactive or blocked
+A-P04     rules               1.00    1.00  Purchase order missing, unknown, foreign, closed or in another currency
+A-P05     rules               1.00    1.00  Issue date in the future, due date before issue, invoice older than its order
+A-P06     rules               1.00    1.00  Line arithmetic and VAT rates by tax point date
+A-P07     rules               1.00    1.00  PO balance, IBAN and the auto-approval limit
+A-P08     combined            1.00    1.00  Business duplicates against history and earlier documents of the run
+A-P09     combined            1.00    1.00  Several reasons at once, outcome precedence and the notification matrix
+A-P10     combined            1.00    1.00  The PO balance is consumed in canonical order by approved invoices only
+A-P11     robustness          1.00    1.00  Transient faults are retried without duplicate side effects
+A-P12     robustness          1.00    1.00  A decision that cannot be recorded, and documents already processed by an earlier run
+
+== Logul robotului (UiPath Studio, panoul Output) ==
+[Trace] Execution started for file: Main
+[Information] SablonFaza2CS execution started
+[Information] Pornesc pe https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA
+[Information] Data de lucru 2026-11-16
+[Information] Configuratia: {"auto_approval_limit":{"RON":"50000.00","EUR":"10000.00"},"amount_tolerance":"0.01","vat_rates":[{"category":"standard","rate":"19","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"standard","rate":"21","valid_from":"2025-08-01","valid_to":null},{"category":"reduced","rate":"9","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"reduced","rate":"5","valid_from":"2017-01-01","valid_to":"2025-07-31"},{"category":"reduced","rate":"11","valid_from":"2025-08-01","valid_to":null},{"category":"zero","rate":"0","valid_from":"2017-01-01","valid_to":null}],"notification_matrix":{"APPROVED":[{"recipient_role":"AP_TEAM","template":"invoice_approved"}],"REJECTED":[{"recipient_role":"SUPPLIER","template":"invoice_rejected"},{"recipient_role":"AP_TEAM","template":"invoice_rejected"}],"MANUAL_REVIEW":[{"recipient_role":"AP_REVIEWER","template":"invoice_review_required"}],"DUPLICATE":[{"recipient_role":"AP_TEAM","template":"duplicate_detected"}]},"recipients":{"AP_TEAM":"ap-team@example.com","AP_REVIEWER":"ap-review@example.com"},"buyer":{"name":"Industrii Demo BPA SRL","cui":"12345674"}}
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-52959178.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-52959178
+[Information] Document DOC-52959178: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-10296452
+[Information] Document DOC-10296452: RECORDED MANUAL_REVIEW ["PO_BALANCE_EXCEEDED"]
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-11785625
+[Information] Document DOC-11785625: RECORDED MANUAL_REVIEW ["TOTAL_MISMATCH"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/history?supplier_cui=83563937&invoice_number=SRV188429
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Document DOC-12411814: FAILED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/suppliers/70576099
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-16313769
+[Information] Document DOC-16313769: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-43557889
+[Information] Document DOC-43557889: RECORDED MANUAL_REVIEW ["PO_BALANCE_EXCEEDED"]
+[Error] XML-ul (fara BOM); un XML prost format arunca exceptie: Unexpected end of file has occurred. The following elements are not closed: Invoice. Line 37, position 22.
+        in Rules\A_R01_ExtractXml.xaml
+            at Assign "XML-ul (fara BOM); un XML prost format arunca exceptie"
+            at Sequence "A-R01: extragerea din XML UBL (orice exceptie = EXTRACTION_FAILED)"
+            at A_R01_ExtractXml "A_R01_ExtractXml"
+        
+        --- .NET stack trace ---
+        System.Xml.XmlException
+           at System.Xml.XmlTextReaderImpl.Throw(Exception e)
+           at System.Xml.XmlTextReaderImpl.Throw(String res, String arg)
+           at System.Xml.XmlTextReaderImpl.ParseElementContent()
+           at System.Xml.Linq.XContainer.ReadContentFrom(XmlReader r)
+           at System.Xml.Linq.XDocument.Load(XmlReader reader, LoadOptions options)
+           at System.Xml.Linq.XDocument.Parse(String text, LoadOptions options)
+           at Namespace_zwh76zgjsb.A_R01_ExtractXml_Expressions.A_R01_ExtractXml_Expressions_TypedDataContext2_ForReadOnly.__Expr0Get()
+           at Namespace_zwh76zgjsb.A_R01_ExtractXml_Expressions.A_R01_ExtractXml_Expressions_TypedDataContext2_ForReadOnly.ValueType___Expr0Get()
+           at Namespace_zwh76zgjsb.A_R01_ExtractXml_Expressions.InvokeExpression(Int32 expressionId, IList`1 locations, ActivityContext activityContext)
+           at Microsoft.CSharp.Activities.CSharpValue`1.Execute(CodeActivityContext context)
+           at System.Activities.InArgument`1.TryPopulateValue(LocationEnvironment targetEnvironment, ActivityInstance activityInstance, ActivityExecutor executor)
+           at System.Activities.Runtime.ActivityExecutor.ExecuteActivityWorkItem.ExecuteBody(ActivityExecutor executor, BookmarkManager bookmarkManager, Location resultLocation)
+[Warning] Document ilizibil DOC-58724278: Unexpected end of file has occurred. The following elements are not closed: Invoice. Line 37, position 22.
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-58724278
+[Information] Document DOC-58724278: RECORDED MANUAL_REVIEW ["EXTRACTION_FAILED"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/purchase-orders/PO-855352
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-62256874
+[Information] Document DOC-62256874: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-62871827
+[Information] Document DOC-62871827: RECORDED MANUAL_REVIEW ["SUPPLIER_UNKNOWN"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-68323025
+[Information] Document DOC-68323025: RECORDED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/history?document_id=DOC-83297689
+[Information] Notificare duplicate_detected catre AP_TEAM: DOC-83297689
+[Information] Document DOC-83297689: RECORDED DUPLICATE ["DUPLICATE_INVOICE"]
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-89503911
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-89503911
+[Information] Document DOC-89503911: RECORDED REJECTED ["ABOVE_APPROVAL_LIMIT","IBAN_MISMATCH","SUPPLIER_BLOCKED"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-97898768
+[Information] Document DOC-97898768: RECORDED MANUAL_REVIEW ["PO_MISSING"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-16587731.pdf"}
+[Information] Fara notificare SUPPLIER (furnizor necunoscut): DOC-16587731
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-16587731
+[Information] Document DOC-16587731: RECORDED REJECTED ["SUPPLIER_UNKNOWN","VAT_RATE_INVALID"]
+[Information] Document DOC-27570240: ALREADY_PROCESSED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-43391691.pdf"}
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/suppliers/12141097
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-43391691
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-43391691
+[Information] Document DOC-43391691: RECORDED REJECTED ["DUE_DATE_BEFORE_ISSUE"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-51856934
+[Information] Document DOC-51856934: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-63773909.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-63773909
+[Information] Document DOC-63773909: RECORDED MANUAL_REVIEW ["TOTAL_MISMATCH"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/documents/DOC-65595447
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-65595447.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-65595447
+[Information] Document DOC-65595447: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-77465683.pdf"}
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-77465683
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-77465683
+[Information] Document DOC-77465683: RECORDED REJECTED ["SUPPLIER_INACTIVE"]
+[Warning] Reincercare 2/3 dupa status 503 (1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/documents/DOC-80991890
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/notifications
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/notifications
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-80991890
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-80991890
+[Information] Document DOC-80991890: RECORDED REJECTED ["SUPPLIER_INACTIVE"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-90333751.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-90333751
+[Information] Document DOC-90333751: RECORDED MANUAL_REVIEW ["PO_NOT_FOUND"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-93777977.pdf"}
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-93777977
+[Information] Document DOC-93777977: RECORDED MANUAL_REVIEW ["IBAN_MISMATCH"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-97380805.pdf"}
+[Error] Ilizibil: camp obligatoriu lipsa: camp obligatoriu lipsa
+        in Rules\A_R01_ExtractPdf.xaml
+            at Throw "Ilizibil: camp obligatoriu lipsa"
+            at Sequence "Then"
+            at If "Lipseste un camp obligatoriu?"
+            at Sequence "A-R01: extragerea din PDF (ro, en, bilingual; orice exceptie = EXTRACTION_FAILED)"
+            at A_R01_ExtractPdf "A_R01_ExtractPdf"
+        
+        --- .NET stack trace ---
+        System.Exception
+           at System.Activities.Statements.Throw.Execute(CodeActivityContext context)
+           at System.Activities.CodeActivity.InternalExecute(ActivityInstance instance, ActivityExecutor executor, BookmarkManager bookmarkManager)
+           at System.Activities.Runtime.ActivityExecutor.ExecuteActivityWorkItem.ExecuteBody(ActivityExecutor executor, BookmarkManager bookmarkManager, Location resultLocation)
+[Warning] Document ilizibil DOC-97380805: camp obligatoriu lipsa
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-97380805
+[Information] Document DOC-97380805: RECORDED MANUAL_REVIEW ["EXTRACTION_FAILED"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-29951524
+[Information] Document DOC-29951524: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-30523832
+[Information] Document DOC-30523832: RECORDED MANUAL_REVIEW ["INVOICE_BEFORE_PO"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/documents/DOC-32587887
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-32587887.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-32587887
+[Information] Document DOC-32587887: RECORDED APPROVED []
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-41084278
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-41084278
+[Information] Document DOC-41084278: RECORDED REJECTED ["VAT_RATE_INVALID"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/purchase-orders/PO-495730
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-53687496
+[Information] Document DOC-53687496: RECORDED APPROVED []
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-58271366
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-58271366
+[Information] Document DOC-58271366: RECORDED REJECTED ["DUE_DATE_BEFORE_ISSUE","PO_MISSING"]
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/suppliers/35383260
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-58778443
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-58778443
+[Information] Document DOC-58778443: RECORDED REJECTED ["SUPPLIER_BLOCKED"]
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-75691043
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-75691043
+[Information] Document DOC-75691043: RECORDED REJECTED ["PO_SUPPLIER_MISMATCH"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-75724259.pdf"}
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/notifications
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-75724259
+[Information] Document DOC-75724259: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-84939432
+[Information] Document DOC-84939432: RECORDED MANUAL_REVIEW ["ABOVE_APPROVAL_LIMIT"]
+[Information] Document DOC-99181086: ALREADY_PROCESSED REJECTED ["SUPPLIER_BLOCKED"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-13849791.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-13849791
+[Information] Document DOC-13849791: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-27434249.pdf"}
+[Error] Factura extrasa (datele si sumele invalide arunca exceptie): The DateTime represented by the string '31.02.2026' is not supported in calendar 'System.Globalization.GregorianCalendar'.
+        in Rules\A_R01_ExtractPdf.xaml
+            at Assign "Factura extrasa (datele si sumele invalide arunca exceptie)"
+            at Sequence "A-R01: extragerea din PDF (ro, en, bilingual; orice exceptie = EXTRACTION_FAILED)"
+            at A_R01_ExtractPdf "A_R01_ExtractPdf"
+        
+        --- .NET stack trace ---
+        System.FormatException
+           at System.DateTime.ParseExact(String s, String format, IFormatProvider provider)
+           at Namespace_yrxl0sce2w.A_R01_ExtractPdf_Expressions.A_R01_ExtractPdf_Expressions_TypedDataContext2_ForReadOnly.__Expr38Get()
+           at Microsoft.CSharp.Activities.CSharpValue`1.Execute(CodeActivityContext context)
+           at System.Activities.InArgument`1.TryPopulateValue(LocationEnvironment targetEnvironment, ActivityInstance activityInstance, ActivityExecutor executor)
+           at System.Activities.Runtime.ActivityExecutor.ExecuteActivityWorkItem.ExecuteBody(ActivityExecutor executor, BookmarkManager bookmarkManager, Location resultLocation)
+[Warning] Document ilizibil DOC-27434249: The DateTime represented by the string '31.02.2026' is not supported in calendar 'System.Globalization.GregorianCalendar'.
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-27434249
+[Information] Document DOC-27434249: RECORDED MANUAL_REVIEW ["EXTRACTION_FAILED"]
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-41234136
+[Information] Document DOC-41234136: RECORDED MANUAL_REVIEW ["PO_BALANCE_EXCEEDED"]
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-42396169
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/notifications
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-42396169
+[Information] Document DOC-42396169: RECORDED REJECTED ["PO_CLOSED"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-45152428.pdf"}
+[Information] Notificare duplicate_detected catre AP_TEAM: DOC-45152428
+[Information] Document DOC-45152428: RECORDED DUPLICATE ["DUPLICATE_INVOICE"]
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-80660104
+[Information] Document DOC-80660104: RECORDED APPROVED []
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-93199556.pdf"}
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-93199556
+[Information] Document DOC-93199556: RECORDED APPROVED []
+[Warning] Reincercare 2/3 dupa status 500 (1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/purchase-orders/PO-262859
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Warning] Reincercare 3/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/decisions
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-96463203
+[Information] Document DOC-96463203: RECORDED APPROVED []
+[Information] Notificare invoice_review_required catre AP_REVIEWER: DOC-99716295
+[Information] Document DOC-99716295: RECORDED MANUAL_REVIEW ["INVOICE_BEFORE_PO","TOTAL_MISMATCH"]
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-18270528
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/notifications
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-18270528
+[Information] Document DOC-18270528: RECORDED REJECTED ["VAT_RATE_INVALID"]
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-43547216
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-43547216
+[Information] Document DOC-43547216: RECORDED REJECTED ["CURRENCY_MISMATCH"]
+[Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"917375ad-c5c2-4cfc-be02-9f439ba811c9","tenant":"9f082e52-dd52-48c7-be80-af4f0935279a","user":"diana_larisa.pavel@stud.acs.upb.ro","file":"C:\\Users\\Larisa\\AppData\\Local\\Temp\\bpa-documente\\DOC-50483851.pdf"}
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-50483851
+[Information] Document DOC-50483851: RECORDED APPROVED []
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): GET https://apb.majordom.tech/r/v-nLwhxPvM7YVb-Bt6krDA/documents/DOC-85504236
+[Information] Notificare invoice_approved catre AP_TEAM: DOC-85504236
+[Information] Document DOC-85504236: RECORDED APPROVED []
+[Information] Notificare invoice_rejected catre SUPPLIER: DOC-79364625
+[Information] Notificare invoice_rejected catre AP_TEAM: DOC-79364625
+[Information] Document DOC-79364625: RECORDED REJECTED ["INVOICE_DATE_IN_FUTURE"]
+[Information] Gata: 49 documente raportate
+[Information] SablonFaza2CS execution ended in: 00:00:47
